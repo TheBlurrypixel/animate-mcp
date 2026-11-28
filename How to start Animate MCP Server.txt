@@ -1,6 +1,6 @@
 How to start Animate MCP Server
 
-1. Open Terminal and keep it open
+1. Open PS Terminal and keep it open
 
 C:\Tools\animate-mcp\START-BRIDGE.cmd
 
