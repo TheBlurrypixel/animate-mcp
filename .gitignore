@@ -1,0 +1,13 @@
+source/node_modules/
+source/build/
+source/dist/
+build/
+*.p12
+*.pfx
+*.dpapi
+.env
+.env.*
+**/desktop-settings.json
+**/config.json
+**/tunnel-health.url
+source/cep/com.blurrypixel.animate-mcp/bin/
