@@ -1,0 +1,21 @@
+cd deploy
+
+./ZXPSignCmd -sign com.blurrypixel.animate-mcp ./MXI/com.blurrypixel.animate-mcp zxpCert_selfsigned.p12 Tofu1234 -tsa http://timestamp.digicert.com/
+
+./ZXPSignCmd -sign MXI animate-mcp.zxp zxpCert_selfsigned.p12 Tofu1234 -tsa http://timestamp.digicert.com/
+
+versionsContent=`cat ./version_numbers.txt`
+newFilename=$(echo $versionsContent | sed -E 's|.*(animate-mcp_v[0-9]+_[0-9]+_[0-9]+).*|\1|')
+
+output=$(echo $(pwd) | sed -e 's/^\///' -e 's/\//\\\\/g' -e 's/^./\0:/')
+commandArgs="\"Compress-Archive -Force \"$output\\\\animate-mcp.zxp\" \"$output\\\\$newFilename\"\""
+echo $commandArgs
+psCommand="\"$SYSTEMROOT\system32\WindowsPowerShell\v1.0\powershell.exe\" -Command "
+fullCommand="$psCommand$commandArgs"
+eval "$fullCommand"
+
+./ExManCmd_win/ExManCmd.exe //remove animate-mcp
+
+./ExManCmd_win/ExManCmd.exe //install ./animate-mcp.zxp
+
+cd ..
