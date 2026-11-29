@@ -3,7 +3,7 @@ import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {z} from 'zod';
 import {request} from './config.js';
 import {script} from './host.js';
-const server=new McpServer({name:'adobe-animate',version:'0.2.0'});
+const server=new McpServer({name:'adobe-animate',version:'0.3.0'});
 const target={expectedDocument:z.string().min(1).describe('Exact path URI from get_document_info'),expectedTimeline:z.string().describe('Current timeline name from get_document_info'),layer:z.number().int().min(1),frame:z.number().int().min(1)};
 function tool(name,description,schema,op,write=false){server.registerTool(name,{description,inputSchema:schema,annotations:{readOnlyHint:!write,destructiveHint:write,openWorldHint:false}},async a=>{try{const r=await request('/execute',{script:script(op,a)});const v=JSON.parse(r.result);if(!v.ok)throw Error(v.error);return {content:[{type:'text',text:JSON.stringify(v.value)}]};}catch(e){return {isError:true,content:[{type:'text',text:e.message}]};}});}
 server.registerTool('bridge_status',{description:'Check whether Animate panel is connected',inputSchema:{},annotations:{readOnlyHint:true}},async()=>{try{return {content:[{type:'text',text:JSON.stringify(await request('/status'))}]};}catch(e){return {isError:true,content:[{type:'text',text:'Start animate-mcp.exe bridge first. '+e.message}]};}});

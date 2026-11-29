@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="com.mike.animatemcp" ExtensionBundleVersion="0.1.0" ExtensionBundleName="Animate MCP Bridge">
-<ExtensionList><Extension Id="com.mike.animatemcp.panel" Version="0.1.0"/></ExtensionList>
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.mike.animatemcp" ExtensionBundleVersion="0.3.0" ExtensionBundleName="Animate MCP Bridge">
+<ExtensionList><Extension Id="com.mike.animatemcp.panel" Version="0.3.0"/></ExtensionList>
 <ExecutionEnvironment><HostList><Host Name="FLPR" Version="[24.0,25.0)"/></HostList><LocaleList><Locale Code="All"/></LocaleList><RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="11.0"/></RequiredRuntimeList></ExecutionEnvironment>
-<DispatchInfoList><Extension Id="com.mike.animatemcp.panel"><DispatchInfo><Resources><MainPath>./index.html</MainPath><CEFCommandLine><Parameter>--enable-nodejs</Parameter></CEFCommandLine></Resources><Lifecycle><AutoVisible>true</AutoVisible></Lifecycle><UI><Type>Panel</Type><Menu>Animate MCP Bridge</Menu><Geometry><Size><Width>340</Width><Height>230</Height></Size></Geometry></UI></DispatchInfo></Extension></DispatchInfoList></ExtensionManifest>
+<DispatchInfoList><Extension Id="com.mike.animatemcp.panel"><DispatchInfo><Resources><MainPath>./index.html</MainPath><CEFCommandLine><Parameter>--enable-nodejs</Parameter></CEFCommandLine></Resources><Lifecycle><AutoVisible>true</AutoVisible></Lifecycle><UI><Type>Panel</Type><Menu>Animate MCP Bridge</Menu><Geometry><Size><Width>380</Width><Height>650</Height></Size></Geometry></UI></DispatchInfo></Extension></DispatchInfoList></ExtensionManifest>

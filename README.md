@@ -1,3 +1,14 @@
+# CEP-integrated runtime (0.3.0)
+
+The CEP panel can now save per-user tunnel credentials, start/stop the local bridge
+and tunnel-managed MCP server, and show connection readiness. Build the staged
+extension before signing your ZXP; the source panel alone omits its executables.
+
+See [ZXP packaging and user setup](ZXP-PACKAGING.md). Windows CI produces an unsigned
+CEP bundle. No Node/npm installation is needed on end-user machines.
+
+The older standalone CLI instructions below remain applicable to manual use.
+
 # Animate MCP standalone CLI 0.2.0 — Windows x64
 
 The release executable includes Node.js 24.22.3 and all MCP runtime dependencies.

@@ -1,0 +1,42 @@
+name: Build Windows CEP bundle
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['source/**', 'src/**', 'licenses/**', '.github/workflows/cep-windows.yml']
+  push:
+    branches: [master]
+    paths: ['source/**', 'src/**', 'licenses/**', '.github/workflows/cep-windows.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - run: npm ci
+        working-directory: source
+      - run: npm test
+        working-directory: source
+      - run: node scripts/build-standalone.mjs
+        working-directory: source
+      - run: |
+          ./dist/animate-mcp.exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node test/standalone.mjs ./dist/animate-mcp.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:TEST_STANDALONE = (Resolve-Path ./dist/animate-mcp.exe).Path
+          node --test test/bridge.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        working-directory: source
+      - run: ./source/scripts/stage-cep.ps1
+      - run: node source/test/desktop-windows.mjs source/dist/cep/com.blurrypixel.animate-mcp/bin/win-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: animate-mcp-cep-windows-x64-unsigned
+          path: source/dist/cep/com.blurrypixel.animate-mcp/
+          if-no-files-found: error
