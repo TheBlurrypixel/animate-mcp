@@ -76,12 +76,12 @@ Use your Adobe ZXPSignCmd and your signing certificate outside the repository.
 Example, substituting your private certificate location:
 
 ### Git Bash
-#!/usr/bin/env bash
+#!/usr/bin/env bash  
 set -euo pipefail
 
 trap 'unset ZXP_SIGNING_PASSWORD' EXIT
 
-read -r -s -p 'Certificate password: ' ZXP_SIGNING_PASSWORD
+read -r -s -p 'Certificate password: ' ZXP_SIGNING_PASSWORD  
 printf "\n"
 
 ./source/zxp/ZXPSignCmd.exe -sign \
@@ -92,15 +92,15 @@ printf "\n"
 
 unset ZXP_SIGNING_PASSWORD
 
-versionsContent=`cat ./source/version_numbers.txt`
+versionsContent=`cat ./source/version_numbers.txt`  
 newFilename=$(echo $versionsContent | sed -E 's|.*(animate-mcp_v[0-9]+_[0-9]+_[0-9]+).*|\1|')
 
-output=$(echo $(pwd) | sed -e 's/^\///' -e 's/\//\\\\/g' -e 's/^./\0:/')
-commandArgs="\"Compress-Archive -Force \"$output\\\\source\\\\dist\\\\animate-mcp.zxp\" \"$output\\\\zip\\\\$newFilename\"\""
+output=$(echo $(pwd) | sed -e 's/^\///' -e 's/\//\\\\/g' -e 's/^./\0:/')  
+commandArgs="\"Compress-Archive -Force \"$output\\\\source\\\\dist\\\\animate-mcp.zxp\" \"$output\\\\zip\\\\$newFilename\"\""  
 echo $commandArgs
 
-psCommand="powershell.exe -Command "
-fullCommand="$psCommand$commandArgs"
+psCommand="powershell.exe -Command "  
+fullCommand="$psCommand$commandArgs"  
 eval "$fullCommand"
 ###
 
