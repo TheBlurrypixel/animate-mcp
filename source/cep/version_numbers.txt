@@ -1,2 +1,0 @@
-Current version: 1.0.0 - 
-animate-mcp_v1_0_0

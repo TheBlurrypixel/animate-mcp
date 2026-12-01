@@ -1,7 +1,7 @@
 {
   "name": "animate-mcp",
   "version": "0.3.0",
-  "description": "Local Adobe Animate 2024 MCP server and CEP bridge",
+  "description": "Local Adobe Animate MCP server and CEP bridge",
   "directories": {
     "test": "test"
   },

@@ -413,7 +413,7 @@
 	</license-agreement>
 
 	<files>
-		<file source="com.blurrypixel.animate-mcp.zxp" destination="" file-type="CSXS" products="Flash" minVersion="15.0" />
+		<file source="source/dist/cep/com.blurrypixel.animate-mcp" destination="animate-mcp.zxp" file-type="CSXS" products="Flash" minVersion="15.0" />
 	</files>
 
 	<signatures />
