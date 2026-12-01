@@ -39,8 +39,10 @@ From the repository root in PowerShell:
 #!/usr/bin/env bash  
 set -euo pipefail
 
-cd source
-rmdir dist
+cd source  
+if [ -d "dist" ]; then  
+  rm -rf "dist"  
+fi
 
 npm.cmd ci  
 npm.cmd test  
