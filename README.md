@@ -36,20 +36,16 @@ Use Windows x64 with Node **24.22.3**, Windows PowerShell 5.1 and .NET Framework
 From the repository root in PowerShell:
 
 ### Git Bash
-#!/usr/bin/env bash
-
+#!/usr/bin/env bash  
 set -euo pipefail
 
 cd source
 
-npm.cmd ci
-
-npm.cmd test
-
+npm.cmd ci  
+npm.cmd test  
 node scripts/build-standalone.mjs
 
-./dist/animate-mcp.exe --version
-
+./dist/animate-mcp.exe --version  
 node test/standalone.mjs ./dist/animate-mcp.exe
 
 cd ..
