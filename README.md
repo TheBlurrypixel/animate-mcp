@@ -40,6 +40,7 @@ From the repository root in PowerShell:
 set -euo pipefail
 
 cd source
+rmdir dist
 
 npm.cmd ci  
 npm.cmd test  
