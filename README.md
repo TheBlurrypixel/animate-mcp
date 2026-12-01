@@ -101,7 +101,7 @@ echo $commandArgs
 
 psCommand="powershell.exe -Command "  
 fullCommand="$psCommand$commandArgs"
-mkdir zip  
+mkdir -p zip  
 eval "$fullCommand"
 ```
 
