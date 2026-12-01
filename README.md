@@ -35,7 +35,7 @@ Use Windows x64 with Node **24.22.3**, Windows PowerShell 5.1 and .NET Framework
 4.x (the C# compiler at Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe).
 From the repository root in PowerShell:
 
-### Git Bash
+``` Git Bash
 #!/usr/bin/env bash  
 set -euo pipefail
 
@@ -51,7 +51,7 @@ node test/standalone.mjs ./dist/animate-mcp.exe
 cd ..
 
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File ./source/scripts/stage-cep.ps1
-###
+```
 
 Stage output: `source/dist/cep/com.blurrypixel.animate-mcp/` containing the panel,
 manifest, `bin/win-x64/{animate-mcp.exe,tunnel-client.exe,runtime-host.exe}` and
@@ -75,7 +75,7 @@ uploads this unsigned folder. It does not publish a release or sign a ZXP.
 Use your Adobe ZXPSignCmd and your signing certificate outside the repository.
 Example, substituting your private certificate location:
 
-### Git Bash
+``` Git Bash
 #!/usr/bin/env bash  
 set -euo pipefail
 
@@ -102,7 +102,7 @@ echo $commandArgs
 psCommand="powershell.exe -Command "  
 fullCommand="$psCommand$commandArgs"  
 eval "$fullCommand"
-###
+```
 
 ZXPSignCmd receives its password as an argument; use a controlled build machine.
 Prefer your signing system's secret injection over interactive use for releases.
