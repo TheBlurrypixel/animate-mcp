@@ -100,7 +100,8 @@ commandArgs="\"Compress-Archive -Force \"$output\\\\source\\\\dist\\\\animate-mc
 echo $commandArgs
 
 psCommand="powershell.exe -Command "  
-fullCommand="$psCommand$commandArgs"  
+fullCommand="$psCommand$commandArgs"
+mkdir zip  
 eval "$fullCommand"
 ```
 
