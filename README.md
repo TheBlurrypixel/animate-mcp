@@ -50,7 +50,8 @@ node test/standalone.mjs ./dist/animate-mcp.exe
 
 cd ..
 
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File ./source/scripts/stage-cep.ps1
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned \
+-File ./source/scripts/stage-cep.ps1
 ```
 
 Stage output: `source/dist/cep/com.blurrypixel.animate-mcp/` containing the panel,
