@@ -3,11 +3,11 @@
 Version 0.4.0 adds a GitHub marketplace plugin and credential-free Desktop mode.
 See [desktop setup](DESKTOP-PLUGIN.md) and [ZXP packaging](ZXP-PACKAGING.md).
 
-# Windows CEP distribution (0.3.0)
+# Browser / tunnel setup (optional)
 
 ## User experience
 
-For use with ChatGPT, Install the signed ZXP with your supported ZXP
+For use with ChatGPT in a browser, install the signed ZXP with your supported ZXP
 installer, restart Animate, and open Window > Extensions > Animate MCP Bridge.
 Only one panel controller may be open at a time. Users do not install Node or npm.
 
