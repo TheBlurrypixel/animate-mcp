@@ -25,7 +25,7 @@ export async function desktop(){
     try{
      let result;
      if(msg.action==='save')result=await controller.save(msg.data||{});
-     else if(msg.action==='forget')result=controller.forget();
+     
      else if(msg.action==='start')await controller.start(msg.name);
      else if(msg.action==='stop')await controller.stop(msg.name);
      else if(msg.action!=='state')throw Error('Unknown action.');

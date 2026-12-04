@@ -1,4 +1,4 @@
-// Integration smoke test for the packaged Windows host, DPAPI and job cleanup.
+// Integration smoke test for the packaged Windows host, bridge and job cleanup.
 import {spawn,execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,8 +17,8 @@ async function call(action,name,data){const id=++seq;const p=new Promise(resolve
 const heartbeat=setInterval(()=>{if(host.stdin.writable)host.stdin.write('{"action":"heartbeat"}\n');},2000);host.stdin.on('error',()=>{});
 try {
  await Promise.race([ready,delay(10000).then(()=>{throw Error('Host never became ready');})]);
- await call('save',null,{tunnelId:'tunnel_'+'a'.repeat(32),apiKey:'test-only-not-a-real-key',allowJsfl:false});
- assert.equal(fs.readFileSync(path.join(dir,'AnimateMCP','desktop-settings.json'),'utf8').includes('test-only-not-a-real-key'),false);
+ await call('save',null,{allowJsfl:false});
+ assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,'AnimateMCP','desktop-settings.json'),'utf8')),{allowJsfl:false});
  await call('start','bridge');await call('start','bridge');
  let state;for(let i=0;i<20;i++){state=await call('state');if(state.bridge.ready)break;await delay(250);}
  assert.equal(state.bridge.running,true);assert.equal(state.bridge.ready,true);
@@ -27,5 +27,5 @@ try {
  const cfg=JSON.parse(fs.readFileSync(path.join(dir,'AnimateMCP','config.json')));
  let alive=true;for(let i=0;i<20;i++){try{await fetch(`http://127.0.0.1:${cfg.port}/status`,{headers:{authorization:'Bearer '+cfg.token},signal:AbortSignal.timeout(500)});}catch{alive=false;break;}await delay(250);}
  assert.equal(alive,false,'Job Object did not clean up bridge');
- console.log('Packaged Windows host, credentials, duplicate start and abrupt cleanup passed.');
+ console.log('Packaged Windows host, bridge start and abrupt cleanup passed.');
 }finally{clearInterval(heartbeat);if(host.exitCode===null)try{execFileSync('taskkill.exe',['/PID',String(host.pid),'/T','/F'],{stdio:'ignore'});}catch{}fs.rmSync(dir,{recursive:true,force:true});}
