@@ -4,7 +4,7 @@ on:
   pull_request:
     paths: ['plugins/**', '.agents/**', 'source/**', 'src/**', 'licenses/**', '.github/workflows/cep-windows.yml']
   push:
-    branches: [master]
+    branches: [master, 'feat/**']
     paths: ['plugins/**', '.agents/**', 'source/**', 'src/**', 'licenses/**', '.github/workflows/cep-windows.yml']
 permissions:
   contents: read
