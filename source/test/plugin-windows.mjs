@@ -12,7 +12,7 @@ const dir=path.join(temp,'AnimateMCP');fs.mkdirSync(dir);
 const exe=path.join(temp,'animate-mcp.exe');fs.copyFileSync(process.argv[2],exe);
 fs.writeFileSync(path.join(dir,'runtime-path.txt'),exe+'\r\n');
 fs.writeFileSync(path.join(dir,'desktop-settings.json'),JSON.stringify({mode:'desktop',allowJsfl:false}));
-const manifest=JSON.parse(fs.readFileSync(path.join(plugin,'mcp.json'))).mcpServers['adobe-animate'];
+const manifest=JSON.parse(fs.readFileSync(path.join(plugin,'mcp.json'))).mcpServers['blurrypixel-animate-local'];
 const transport=new StdioClientTransport({command:manifest.command,args:manifest.args,cwd:plugin,env:{...process.env,APPDATA:temp,ANIMATE_MCP_CONFIG:'invalid-inherited-config',ANIMATE_MCP_ALLOW_RAW:'1'}});
 const client=new Client({name:'desktop-plugin-test',version:'1'});
 try {

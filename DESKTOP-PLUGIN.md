@@ -62,3 +62,38 @@ Windows CI tests the exact launcher with MCP discovery, redirected stdin/stdout,
 a path containing spaces and shell punctuation, and JSFL opt-in changes. Manually
 verify a clean ZXP + ChatGPT desktop marketplace install before release. Public
 OpenAI directory publication is a separate approval process.
+
+## Plugin 0.4.1 update and troubleshooting
+
+Plugin 0.4.1 names its local MCP server `blurrypixel-animate-local` to distinguish
+it from the older remote Adobe Animate integration. It works with the existing
+0.4.0 ZXP; this plugin-only update does not require rebuilding or reinstalling the ZXP.
+The local server was verified with bridge_status and get_document_info in both
+Codex CLI and ChatGPT Desktop on Windows.
+
+Refresh the Blurrypixel marketplace (`codex plugin marketplace upgrade blurrypixel`)
+and update/reinstall Adobe Animate Desktop from that marketplace. Restart the host
+and use a new local conversation. Do not rely on edits to the installed plugin cache:
+updates can replace them. While PR #3 is open, use the feature-branch marketplace
+command above; default-branch users receive these files only after merge.
+
+Keep `command: "cmd.exe"`, `args: ["/d", "/c", "launch.cmd"]`, and
+`cwd: "${PLUGIN_ROOT}"` in the distributed MCP configuration. Do not replace them
+with an absolute executable path or absolute working directory: the Agent Plugins
+parser in Codex 0.174.0 rejects those entries even though direct MCP registrations
+accept absolute executable paths.
+
+In Codex, use `/mcp` and wait for `blurrypixel-animate-local` to show connected with
+10 tools before testing. A fresh diagnostic session can be started with
+`codex --no-daemon`; closing the normal CLI may only detach from its background server.
+Select Adobe Animate Desktop and explicitly use its local tools, not the older
+remote Adobe Animate integration. A remote `Session terminated` error does not
+establish that the local bridge failed.
+
+After confirming the plugin works, remove the temporary direct test registration:
+
+```powershell
+codex.cmd mcp remove animate-direct-test
+```
+
+This removes only the test registration, not the plugin, ZXP, or bridge settings.
