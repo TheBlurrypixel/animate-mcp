@@ -83,14 +83,19 @@
 <body>
 	<h2>Animate MCP</h2>
 	<p id="notice" role="status">Opening runtime controller…</p>
+	<label for="mode">Connection</label>
+	<select id="mode"><option value="desktop">ChatGPT Desktop (no credentials)</option><option value="browser">Browser via tunnel</option></select>
+	<p id="desktopHelp">Start the bridge, then use the Adobe Animate Desktop plugin in a local ChatGPT thread. No API key or Tunnel ID is needed.</p>
+	<div id="browserSettings" hidden>
 	<label for="tunnelId">Tunnel ID</label><input id="tunnelId" type="text" autocomplete="off" spellcheck="false"
 		placeholder="tunnel_…">
 	<label for="apiKey">Runtime API key</label><input id="apiKey" type="password" autocomplete="off" spellcheck="false"
 		placeholder="Enter your runtime API key">
 	<small id="keyStatus">No saved key</small>
+	<button id="forget">Forget key</button></div>
 	<label><input id="allowJsfl" type="checkbox"> Enable general JSFL execution</label>
 	<small>JSFL can change documents and access files through Animate.</small><br>
-	<button id="save">Save settings</button><button id="forget">Forget key</button>
+	<button id="save">Save settings</button>
 	<section>
 		<h3>Local bridge</h3>
 		<p id="bridgeState">Stopped</p><button id="startBridge">Start bridge</button><button id="stopBridge">Stop
@@ -98,7 +103,7 @@
 		<button id="connect">Connect</button><button id="disconnect">Disconnect</button>
 		<p id="status">Panel disconnected.</p>
 	</section>
-	<section>
+	<section id="browserRuntime" hidden>
 		<h3>Tunnel &amp; MCP server</h3>
 		<p id="tunnelState">Stopped</p><button id="startTunnel">Start tunnel</button><button id="stopTunnel">Stop
 			tunnel</button>

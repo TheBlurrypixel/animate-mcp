@@ -1,4 +1,5 @@
 import net from 'node:net';
+import fs from 'node:fs';
 import path from 'node:path';
 import {Controller} from './controller.js';
 import {config,configPath} from '../config.js';
@@ -8,6 +9,8 @@ export async function desktop(){
  const lock=net.createServer(socket=>socket.destroy());
  await new Promise((resolve,reject)=>{lock.once('error',()=>reject(Error('Another panel controller is already open, or port 32125 is occupied.')));lock.listen({host:'127.0.0.1',port:32125,exclusive:true},resolve);});
  let controller;try{config(true);controller=new Controller({dir:path.dirname(configPath)});}catch(e){lock.close();throw e;}
+ // Register only after acquiring the controller lock. No credentials in this locator.
+ fs.writeFileSync(path.join(path.dirname(configPath),'runtime-path.txt'),process.execPath+'\r\n',{mode:0o600});
  let lastHeartbeat=Date.now(),closing=false,buffer='',chain=Promise.resolve();
  const send=v=>{if(!process.stdout.destroyed)process.stdout.write(JSON.stringify(v)+'\n');};
  async function shutdown(){if(closing)return;closing=true;clearInterval(watch);await chain.catch(()=>{});try{await controller.shutdown();}catch{}lock.close();process.exit(0);}

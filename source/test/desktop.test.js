@@ -43,3 +43,15 @@ test('external bridge is not adopted or killed; running is separate from readine
 test('Windows DPAPI roundtrip and ciphertext differs from plaintext',{skip:process.platform!=='win32'},async()=>{
  const key='test-key-'+Date.now();const encrypted=await protect(key);assert.notEqual(encrypted,key);assert.equal(await protect(encrypted,true),key);
 });
+
+test('desktop mode saves without credentials and never launches a tunnel',async t=>{
+ const {c,dir,calls}=fixture(t);
+ assert.equal(c.publicSettings().mode,'desktop');
+ c.seal=async()=>{throw Error('Desktop mode must not access credential protection');};
+ const settings=await c.save({mode:'desktop',allowJsfl:true});
+ assert.equal(settings.hasKey,false);assert.equal(settings.mode,'desktop');
+ await c.start('bridge');
+ fs.writeFileSync(path.join(dir,'config.json'),JSON.stringify({port:32124,token:'test'}));
+ await assert.rejects(c.start('tunnel'),/Browser mode/);
+ assert.equal(calls.length,1);await c.shutdown();
+});

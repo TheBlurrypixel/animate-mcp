@@ -3,10 +3,12 @@ import path from 'node:path';
 import {spawn, execFile} from 'node:child_process';
 import {protect} from './credentials.js';
 export function validateSettings(s) {
- if (!/^tunnel_(?:[a-z0-9]{4}_)?[a-z0-9]{32}$/.test(s.tunnelId || '')) throw Error('Enter a valid Tunnel ID.');
+ const mode=s.mode || 'browser';
+ if(!['desktop','browser'].includes(mode))throw Error('Invalid connection mode.');
+ if (mode==='browser' && !/^tunnel_(?:[a-z0-9]{4}_)?[a-z0-9]{32}$/.test(s.tunnelId || '')) throw Error('Enter a valid Tunnel ID.');
  if (typeof s.allowJsfl !== 'boolean') throw Error('Invalid JSFL option.');
  if(s.apiKey!==undefined && (typeof s.apiKey!=='string'||s.apiKey.length>4096||/[\r\n\0]/.test(s.apiKey)))throw Error('Invalid API key.');
- return {tunnelId:s.tunnelId,allowJsfl:s.allowJsfl};
+ return {mode,tunnelId:mode==='browser'?s.tunnelId:'',allowJsfl:s.allowJsfl};
 }
 export function runtimeEnvironment(env) {
  const clean={...env};
@@ -25,12 +27,12 @@ export class Controller {
   this.settings=fs.existsSync(this.file)?JSON.parse(fs.readFileSync(this.file,'utf8')):{};
   this.children={};this.messages={};this.stopping=new Set();
  }
- publicSettings(){return {tunnelId:this.settings.tunnelId||'',allowJsfl:!!this.settings.allowJsfl,hasKey:!!this.settings.encryptedKey};}
+ publicSettings(){return {mode:this.settings.mode||(this.settings.tunnelId?'browser':'desktop'),tunnelId:this.settings.tunnelId||'',allowJsfl:!!this.settings.allowJsfl,hasKey:!!this.settings.encryptedKey};}
  async save(input){
   if(this.children.tunnel)throw Error('Stop the tunnel before changing settings.');
   const next={...validateSettings(input),encryptedKey:this.settings.encryptedKey};
   if(input.apiKey) next.encryptedKey=await this.seal(input.apiKey);
-  if(!next.encryptedKey)throw Error('Enter a runtime API key.');
+  if(next.mode==='browser'&&!next.encryptedKey)throw Error('Enter a runtime API key.');
   fs.writeFileSync(this.file+'.tmp',JSON.stringify(next),{mode:0o600});fs.renameSync(this.file+'.tmp',this.file);this.settings=next;return this.publicSettings();
  }
  forget(){if(this.children.tunnel)throw Error('Stop the tunnel before forgetting the key.');delete this.settings.encryptedKey;fs.writeFileSync(this.file,JSON.stringify(this.settings),{mode:0o600});return this.publicSettings();}
@@ -54,6 +56,7 @@ export class Controller {
    await this.launchChild(name,this.exe,['bridge'],env);return;
   }
   if(!this.children.bridge || !await this.bridgeStatus())throw Error('Start the bridge and wait until it is ready.');
+  if(this.publicSettings().mode!=='browser')throw Error('Switch to Browser mode and save settings to use a tunnel.');
   validateSettings(this.settings);if(!this.settings.encryptedKey)throw Error('Save a runtime API key first.');
   const health=path.join(this.dir,'tunnel-health.url');fs.rmSync(health,{force:true});
   env.CONTROL_PLANE_API_KEY=await this.seal(this.settings.encryptedKey,true);

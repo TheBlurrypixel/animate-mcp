@@ -1,3 +1,8 @@
+## ChatGPT Desktop without a tunnel
+
+Version 0.4.0 adds a GitHub marketplace plugin and credential-free Desktop mode.
+See [desktop setup](DESKTOP-PLUGIN.md) and [ZXP packaging](ZXP-PACKAGING.md).
+
 # Windows CEP distribution (0.3.0)
 
 ## User experience
