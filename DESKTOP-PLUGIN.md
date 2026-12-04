@@ -1,19 +1,19 @@
-# Adobe Animate Desktop plugin (Windows x64)
+# Adobe Animate plugin (Windows x64)
 
 This GitHub marketplace plugin uses the executable installed by the Animate MCP ZXP.
 No Node installation, OpenAI API key, Tunnel ID, OAuth configuration or hosted service
 is required for the local connection. It requires a ChatGPT desktop/Codex surface
-that supports local MCP plugins and locally running threads. It is not a browser plugin
-or a public OpenAI directory listing.
+that supports local MCP plugins and locally running threads. It is separate from the
+**Adobe Animate (Browser)** tunnel connection and is not a public OpenAI directory listing.
 
 ## User setup
 
-1. Install the **0.4.0 or newer ZXP**. Open its Animate MCP Bridge panel in Animate.
+1. Install the **0.4.1 or newer ZXP**. Open its Animate MCP Bridge panel in Animate.
 2. Select **ChatGPT Desktop (no credentials)**. Optionally enable general JSFL execution
    for drawing and arbitrary timeline edits; click **Save settings**. Click **Start bridge**.
 3. In ChatGPT desktop, choose Plugins → Add → Add a marketplace and enter
    `https://github.com/TheBlurrypixel/animate-mcp.git`.
-4. Choose the **Blurrypixel** marketplace and install **Adobe Animate Desktop**.
+4. Choose the **Blurrypixel** marketplace and install **Adobe Animate**.
 5. Start a local thread with that plugin and ask: “Check the bridge and read the current document.”
 
 The marketplace must first be merged to the repository's default branch. To test a PR,
@@ -23,8 +23,8 @@ use a local checkout of the PR as a marketplace source, or use Codex CLI:
 codex plugin marketplace add TheBlurrypixel/animate-mcp --ref feat/local-desktop-plugin
 ```
 
-Then install the plugin in the desktop app. Disable the older tunnel-based Animate
-plugin in the test conversation to avoid selecting the wrong connection.
+Then install the plugin in the desktop app. Use **Adobe Animate** for the local
+Desktop connection and **Adobe Animate (Browser)** for the tunnel-based browser connection.
 
 ## How the pieces connect
 
@@ -39,7 +39,7 @@ ChatGPT owns the MCP process; the CEP controller owns the bridge and optional tu
 Closing Animate stops the bridge. A ChatGPT-owned MCP process may remain until its
 session is closed, but calls cannot operate Animate without the panel. Stopping the
 bridge does not kill unrelated ChatGPT processes. Reopening the panel and starting
-the bridge restores access. General JSFL is advertised by the desktop plugin, but
+the bridge restores access. General JSFL is advertised by the local plugin, but
 requires the saved checkbox on every call; turning it off takes effect immediately.
 
 Opening a newly installed panel refreshes the locator. If you move/reinstall the ZXP,
@@ -48,7 +48,8 @@ installing/opening the panel, reconnect it after setup. Multiple Animate panels 
 unsupported: the controller lock permits one owner.
 
 Existing users with saved tunnel settings stay in Browser mode until they switch.
-Browser mode retains encrypted key storage and the previous tunnel workflow. New
+Browser mode retains encrypted key storage and the previous tunnel workflow. In the
+panel's Connection menu, this option is labeled **Adobe Animate (Browser)**. New
 installations default to Desktop mode and can save settings without credentials.
 
 ## Packaging and testing
@@ -63,16 +64,16 @@ a path containing spaces and shell punctuation, and JSFL opt-in changes. Manuall
 verify a clean ZXP + ChatGPT desktop marketplace install before release. Public
 OpenAI directory publication is a separate approval process.
 
-## Plugin 0.4.1 update and troubleshooting
+## Plugin 0.4.2 update and troubleshooting
 
-Plugin 0.4.1 names its local MCP server `blurrypixel-animate-local` to distinguish
-it from the older remote Adobe Animate integration. It works with the existing
-0.4.0 ZXP; this plugin-only update does not require rebuilding or reinstalling the ZXP.
+Plugin 0.4.2 names its local MCP server `blurrypixel-animate-local` to distinguish
+it from the older remote Adobe Animate integration. Install CEP panel 0.4.1 or newer
+for the updated **Adobe Animate (Browser)** label.
 The local server was verified with bridge_status and get_document_info in both
 Codex CLI and ChatGPT Desktop on Windows.
 
 Refresh the Blurrypixel marketplace (`codex plugin marketplace upgrade blurrypixel`)
-and update/reinstall Adobe Animate Desktop from that marketplace. Restart the host
+and update/reinstall Adobe Animate from that marketplace. Restart the host
 and use a new local conversation. Do not rely on edits to the installed plugin cache:
 updates can replace them. While PR #3 is open, use the feature-branch marketplace
 command above; default-branch users receive these files only after merge.
@@ -86,7 +87,7 @@ accept absolute executable paths.
 In Codex, use `/mcp` and wait for `blurrypixel-animate-local` to show connected with
 10 tools before testing. A fresh diagnostic session can be started with
 `codex --no-daemon`; closing the normal CLI may only detach from its background server.
-Select Adobe Animate Desktop and explicitly use its local tools, not the older
+Select Adobe Animate and explicitly use its local tools, not the older
 remote Adobe Animate integration. A remote `Session terminated` error does not
 establish that the local bridge failed.
 

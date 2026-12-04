@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ExtensionManifest Version="7.0" ExtensionBundleId="com.mike.animatemcp"
-	ExtensionBundleVersion="0.4.0" ExtensionBundleName="Animate MCP Bridge">
+	ExtensionBundleVersion="0.4.1" ExtensionBundleName="Animate MCP Bridge">
 	<ExtensionList>
-		<Extension Id="com.mike.animatemcp.panel" Version="0.4.0" />
+		<Extension Id="com.mike.animatemcp.panel" Version="0.4.1" />
 	</ExtensionList>
 	<ExecutionEnvironment>
 		<HostList>

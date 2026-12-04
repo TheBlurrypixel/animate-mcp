@@ -17,15 +17,16 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 Staging refuses to overwrite an existing
 `source/dist/cep/com.blurrypixel.animate-mcp` folder. Remove only that generated
 folder before re-staging. Sign that folder with your ZXP signing tool and private
-certificate, producing `animate-mcp-0.4.0.zxp`. Do not put the certificate or password
+certificate, producing `animate-mcp-0.4.1.zxp`. Do not put the certificate or password
 in the repository. Close Animate before installing the resulting ZXP.
 
-## Desktop plugin in version 0.4.0
+## Plugin package 0.4.2 and CEP panel 0.4.1
 
-Build and stage the updated executable and CEP panel together, then sign the staged
-folder as usual (use `animate-mcp-0.4.0.zxp` for the output filename). The default
-Desktop mode requires no credentials. Browser mode and its tunnel remain optional.
-The staging script still includes the tunnel executable for users who select Browser.
-See [DESKTOP-PLUGIN.md](DESKTOP-PLUGIN.md) for the GitHub marketplace, installation,
-PR testing and process ownership. Rebuilding only the panel without the executable
-will not provide the new `desktop-mcp` command.
+Stage the updated CEP panel alongside the existing MCP executable, then sign the staged
+folder as usual (use `animate-mcp-0.4.1.zxp` for the output filename). The GitHub
+marketplace plugin is version 0.4.2 and displays as **Adobe Animate**. The panel's
+tunnel connection is labeled **Adobe Animate (Browser)**. Install the updated ZXP to
+see the new panel label. Desktop mode requires no credentials; Browser mode and its
+tunnel remain optional. The staging script still includes the tunnel executable for
+users who select Browser. See [DESKTOP-PLUGIN.md](DESKTOP-PLUGIN.md) for the GitHub
+marketplace, installation, PR testing and process ownership.
