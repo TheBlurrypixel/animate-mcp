@@ -10,6 +10,8 @@ function act(action,name){changing=true;disable(true);request(action,name,functi
 disable(true);try{
 if(proc.platform!=='win32')throw Error('This package supports Windows x64 only.');
 var root=window.__adobe_cep__.getSystemPath('extension');if(/^file:/i.test(root))root=decodeURI(root.replace(/^file:\/\//i,''));
+// CEP may return /C:/... even without a file URI prefix.
+if(/^\/[A-Za-z]:[\\/]/.test(root))root=root.slice(1);
 var exe=path.join(root,'bin','win-x64','runtime-host.exe'),env={};Object.keys(proc.env).forEach(function(k){if(k!=='ANIMATE_MCP_CONFIG')env[k]=proc.env[k];});
 child=cp.spawn(exe,[],{env:env,cwd:path.dirname(exe),windowsHide:true,stdio:['pipe','pipe','pipe']});
 child.stdin.on('error',function(e){if(!launchError)notice(launchDetails('Runtime input closed: '+(e.code||'')+' '+e.message));});
