@@ -13,3 +13,13 @@ in the repository. Close Animate before installing the resulting ZXP.
 The ZXP contains animate-mcp.exe, runtime-host.exe, the CEP panel, and license notices.
 No tunnel client is bundled or started. Keep the extension IDs unchanged when upgrading.
 See DESKTOP-PLUGIN.md for Desktop-only marketplace setup.
+
+### Diagnosing a panel runtime launch failure
+
+The panel reports the launch error code and message, executable path, working
+ directory, and CEP extension path. If the runtime starts and then stops, it shows
+its exit code and up to the last 8 KiB of runtime error output. Copy or screenshot
+this message when reporting a launch problem. The panel does not log the process
+ environment or credentials. Rebuild the staging folder and sign/install the ZXP
+ to include updated panel diagnostics; updating only the ChatGPT plugin does not
+ update the CEP panel.
