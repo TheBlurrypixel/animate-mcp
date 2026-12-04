@@ -2,9 +2,22 @@
 
 ## User experience
 
-For use with ChatGPT Browser, Install the signed ZXP with your supported ZXP
+For use with ChatGPT, Install the signed ZXP with your supported ZXP
 installer, restart Animate, and open Window > Extensions > Animate MCP Bridge.
 Only one panel controller may be open at a time. Users do not install Node or npm.
+
+You will need a tunnel ID and an API key.
+Create a tunnel at https://platform.openai.com/settings/organization/tunnels
+and a runtime key at https://platform.openai.com/settings/organization/api-keys.
+The runtime key needs Tunnels Read + Use in the appropriate organization and
+workspace. Never distribute your personal tunnel/key or use an admin API key.
+
+Open ChatGPT and open the plugins tab. Go to Add > Add a Custom MCP Server.
+
+Refresh the ChatGPT plugin tools after changing the general JSFL setting.
+
+
+
 
 1. Paste your Tunnel ID and **runtime** API key into the panel. Enable general
    JSFL only if you want the run_jsfl tool. Save settings.
@@ -22,12 +35,6 @@ Only one panel controller may be open at a time. Users do not install Node or np
 7. You will interact with Animate from ChatGPT. Enter "@Adobe Animate" followed
    by your prompt. For example, "@Adobe Animate On Layer_1 create a red square
    that is 100px in width and height with a yellow stroke that is 10px wide."
-
-Create a tunnel at https://platform.openai.com/settings/organization/tunnels
-and a runtime key at https://platform.openai.com/settings/organization/api-keys.
-The runtime key needs Tunnels Read + Use in the appropriate organization and
-workspace. Never distribute your personal tunnel/key or use an admin API key.
-Refresh the ChatGPT plugin tools after changing the general JSFL setting.
 
 ## Developer build
 
@@ -100,13 +107,16 @@ versionsContent=`cat ./source/version_numbers.txt`
 newFilename=$(echo $versionsContent | sed -E 's|.*(animate-mcp_v[0-9]+_[0-9]+_[0-9]+).*|\1|')
 
 output=$(echo $(pwd) | sed -e 's/^\///' -e 's/\//\\\\/g' -e 's/^./\0:/')  
-commandArgs="\"Compress-Archive -Force \"$output\\\\source\\\\dist\\\\animate-mcp.zxp\" \"$output\\\\zip\\\\$newFilename\"\""  
+zipfile="$output\\\\zip\\\\$newFilename"
+zipfileStr="$output\\zip\\$newFilename"
+commandArgs="\"Compress-Archive -Force \"$output\\\\source\\\\dist\\\\animate-mcp.zxp\" \"$zipfile\"\""  
 echo $commandArgs
 
 psCommand="powershell.exe -Command "  
 fullCommand="$psCommand$commandArgs"
 mkdir -p zip  
 eval "$fullCommand"
+echo -e "\nIf successful file created at: $zipfileStr"
 ```
 
 ZXPSignCmd receives its password as an argument; use a controlled build machine.
