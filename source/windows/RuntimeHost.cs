@@ -1,4 +1,4 @@
-// Windows Job Object host: closes the complete controller/bridge/tunnel/MCP tree
+// Windows Job Object host: closes the complete controller/bridge/MCP tree
 // when the controller exits or this host is terminated. No credentials in argv.
 using System;
 using System.IO;

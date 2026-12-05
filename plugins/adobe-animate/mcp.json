@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "blurrypixel-animate-local": {
+      "type": "stdio",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "launch.cmd"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

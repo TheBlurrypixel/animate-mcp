@@ -1,0 +1,20 @@
+{
+  "name": "blurrypixel",
+  "interface": {
+    "displayName": "Blurrypixel"
+  },
+  "plugins": [
+    {
+      "name": "adobe-animate-desktop",
+      "source": {
+        "source": "local",
+        "path": "./plugins/adobe-animate"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
