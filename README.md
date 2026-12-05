@@ -1,15 +1,16 @@
 # Adobe Animate MCP 0.5.0
 
 Windows x64 Desktop integration for Adobe Animate. Use the local Animate MCP bridge
-from ChatGPT Desktop with @Adobe Animate. The MCP server executable supports stdio.
-It is the goal to document how to connect to ChatGPT Browser or alternative
-AI clients in the future.
+from ChatGPT Desktop with @Adobe Animate.
 
-This release has not yet documented such Browser or tunnel support, API-key flow,
-and does not include a tunnel executable.
+The MCP server executable supports stdio. It is a goal to document how to connect
+to ChatGPT Browser or alternative AI clients in the future. This release does not yet
+document Browser or tunnel support, API-key flow, nor include a tunnel executable.
 
-This version does not yet support ChatGPT Chat or ChatGPT Work. 
-***At this time, use Codex via ChatGPT Desktop with @Adobe Animate.***
+This version does not yet support ChatGPT Chat or ChatGPT Work.
+
+**At this time, use Codex via ChatGPT Desktop with @Adobe Animate.**
+
 Please use the Codex tab from the ChatGPT Desktop App.
 
 ## Install on Windows x64
