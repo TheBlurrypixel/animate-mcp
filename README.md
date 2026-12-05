@@ -1,4 +1,4 @@
-# Adobe Animate MCP 0.5.0
+up# Adobe Animate MCP 0.5.0
 
 Windows x64 Desktop integration for Adobe Animate. Use the local Animate MCP bridge
 from ChatGPT Desktop with @Adobe Animate. This release does not yet document
@@ -33,7 +33,7 @@ Extract the outer archive, `animate-mcp_codex_plugin_v0_5_0.zip`. It contains tw
 ## Build
 
 You do not need to build to simply use the MCP server and plugin.
-However, the workflow for building the server from source are delineated below.
+However, the workflow for building the server from source are documented below.
 To rebuild from source, use Windows x64 with Node **24.22.3**, Windows
 PowerShell 5.1, and .NET Framework 4.x (including the x64 C# compiler).
 Run the following from the repository root in Git Bash:
