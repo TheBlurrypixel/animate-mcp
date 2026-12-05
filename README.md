@@ -9,7 +9,8 @@ from the ChatGPT Desktop App.
 
 ## Install on Windows x64
 
-You should find the released archive in the "combined" folder 
+Find the released archive in the [***combined***](https://github.com/TheBlurrypixel/animate-mcp/tree/master/combined)
+
 Extract the outer archive, `animate-mcp_codex_plugin_v0_5_0.zip`. It contains two ZIP files:
 
 | File | What to do with it |
