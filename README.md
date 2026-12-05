@@ -1,4 +1,4 @@
-up# Adobe Animate MCP 0.5.0
+# Adobe Animate MCP 0.5.0
 
 Windows x64 Desktop integration for Adobe Animate. Use the local Animate MCP bridge
 from ChatGPT Desktop with @Adobe Animate. This release does not yet document
