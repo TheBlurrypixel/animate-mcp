@@ -14,7 +14,9 @@
         "displayName": "Adobe Animate",
         "shortDescription": "Connect to Adobe Animate on this Windows PC",
         "developerName": "Blurrypixel",
-        "category": "Productivity"
+        "category": "Productivity",
+		"logo": "./assets/icon.png",
+		"composerIcon": "./assets/icon.png"
       }
     }
   }

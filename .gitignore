@@ -2,13 +2,12 @@ source/node_modules/
 source/build/
 source/dist/
 build/
-zip/
 md/
+temp/
 *.p12
 *.pfx
 *.dpapi
 *.zxp
-*.zip
 .env
 .env.*
 **/desktop-settings.json
