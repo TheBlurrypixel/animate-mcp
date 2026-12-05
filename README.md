@@ -7,147 +7,116 @@ API-key flow, or tunnel executable.
 This version does not yet support ChatGPT Chat or ChatGPT Work. Please use the Codex tab
 from the ChatGPT Desktop App.
 
-## Installation
+## Install on Windows x64
 
-First unzip animate-mcp_codex_plugin_v0_5_0.zip in the root combined folder
-Two further zip files will be extracted.
+Extract the outer archive, `animate-mcp_codex_plugin_v0_5_0.zip`. It contains two ZIP files:
 
-First Extract the Codex Plugin Zip file adobe-animate-desktop_v0_5_0.zip.
-1. Open the Plugins tab form the ChatGPT Desktop App.
-2. Select Upload Plugin Archive from the Add dropdown menu.
-3. Upload adobe-animate-desktop_v0_5_0.zip.
-4. From the Search input enter Adobe Animate.
-5. Locate the Adobe Animate plugin and click Install.
+| File | What to do with it |
+| --- | --- |
+| `adobe-animate-desktop_v0_5_0.zip` | Leave it zipped. Upload this file to ChatGPT Desktop. |
+| `animate-mcp_v0_5_0.zip` | Extract `animate-mcp.zxp` and install it with a ZXP installer, such as [Anastasiy’s Extension Manager](https://install.anastasiy.com/). |
 
-Extract and Install the ZXP file from animate-mcp_v0_5_0.zip
-1. Extract ZXP from the zip file animate-mcp_v0_5_0.zip.
-2. Install animate-mcp.zxp using a ZXP installer such as the included ExManCmd or
-   [Anastasiy’s Extension Manager](https://install.anastasiy.com/).
-3. Restart Animate.
-4. Open Window → Extensions → Animate MCP Bridge and click Start bridge.
-5. Click Start bridge. Enable general JSFL only if needed and Save.
-6. From Codex in Desktop App or the Codex CLI invoke @Adobe Animate followed by a prompt.
-7. To test, if it returns the current document data it is successful.
-```
-@Adobe Animate Read the current document info
-```
+1. Close Adobe Animate before installing the ZXP. Reopen Animate, open a document,
+   then go to **Window → Extensions → Animate MCP Bridge** and click **Start bridge**.
+2. In ChatGPT Desktop, choose **Plugins → Add → Upload Plugin Archive**.
+   Select the intact `adobe-animate-desktop_v0_5_0.zip`, not the outer archive,
+   the ZXP archive, or an extracted folder.
+3. Search for **Adobe Animate** in the Plugins tab and click **Install**.
+4. In **Codex → This computer**, select **@Adobe Animate** and ask it to read the
+   current document info. The connection works if the response reports the
+   document you opened. You don't need to enable general JSFL for this check.
 
 ## Build
 
-If the zipped files in the combined folder are unusable, you can build the MCP Server
-and CEP Panel yourself. Build and stage the Windows executable and CEP panel from
-PowerShell with Node 24.22.3, PowerShell 5.1, and .NET Framework 4.x.
-Below wil run npm ci and npm test in source, then run source/scripts/build-standalone.mjs
-and source/scripts/stage-cep.ps1.
+To rebuild from source, use Windows x64 with Node **24.22.3**, Windows
+PowerShell 5.1, and .NET Framework 4.x (including the x64 C# compiler).
+Run the following from the repository root in Git Bash:
 
-Use Windows x64 with Node **24.22.3**, Windows PowerShell 5.1 and .NET Framework
-4.x (the C# compiler at Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe).
-Use Node 24.22.3, PowerShell 5.1, and .NET Framework 4.x. Run npm ci and npm test in
-source, then source/scripts/build-standalone.mjs and source/scripts/stage-cep.ps1.
-The staged folder contains animate-mcp.exe, runtime-host.exe, the CEP panel, and
-license notices; it contains no tunnel client.
-From the repository root in Git Bash (must have PowerShell access) :
-
-``` Git Bash
-#!/usr/bin/env bash  
+```bash
+#!/usr/bin/env bash
 set -euo pipefail
 
-cd source  
-if [ -d "dist" ]; then  
-  rm -rf "dist"  
+cd source
+if [ -d "dist" ]; then
+  rm -rf "dist"
 fi
 
-npm.cmd ci  
-npm.cmd test  
+npm.cmd ci
+npm.cmd test
 node scripts/build-standalone.mjs
 
-./dist/animate-mcp.exe --version  
+./dist/animate-mcp.exe --version
 node test/standalone.mjs ./dist/animate-mcp.exe
 
 cd ..
 
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned \
--File ./source/scripts/stage-cep.ps1
+  -File ./source/scripts/stage-cep.ps1
 ```
 
-Stage output: `source/dist/cep/com.blurrypixel.animate-mcp/` containing the panel,
-manifest, `bin/win-x64/{animate-mcp.exe,tunnel-client.exe,runtime-host.exe}` and
-license notices. The runtime host uses a Windows Job Object to terminate the
-entire process tree if the controller crashes or exits. No Windows service or
-administrator privileges are needed to run the panel.
+The staged extension is in `source/dist/cep/com.blurrypixel.animate-mcp/`.
+It contains the CEP panel and manifest, license notices, and
+`bin/win-x64/` with `animate-mcp.exe`, `runtime-host.exe`, and
+`SHA256SUMS.txt`. No tunnel client is included. The runtime host uses a
+Windows Job Object to stop the process tree if the controller exits.
 
-The script extracts the existing **v0.0.15** tunnel archive in `src/`, checks its
-pinned SHA256, checks required CLI flags, and copies its LICENSE, NOTICE and
-third-party notices. The pin protects against accidental replacement, not an
-independent upstream authenticity verification. Review provenance when upgrading.
-Cloudflared is not bundled: this integration uses the OpenAI tunnel path.
-The panel source folder is intentionally not a ready-to-distribute extension;
-**sign the staged output**, not source/cep or the repository root.
+**Sign the staged folder**, not `source/cep/` or the repository root.
 
 ## Build and Sign the ZXP
 
 Staging refuses to overwrite an existing source/dist/cep/com.blurrypixel.animate-mcp folder.
 Remove the generated folder before re-staging. Then sign the staged folder with your
-ZXP signing tool and private certificate, producing animate-mcp-0.5.0.zxp.
+ZXP signing tool and private certificate, producing `animate-mcp.zxp`.
 Never put the certificate or password in the repository.
 Close Animate before installing the resulting ZXP.
 
 The ZXP contains animate-mcp.exe, runtime-host.exe, the CEP panel, and license notices.
 No tunnel client is bundled or started. Keep the extension IDs unchanged when upgrading.
 
-Use your Adobe ZXPSignCmd and your signing certificate outside the repository.
-The following Git Bash script will build the ZXP and sign it. A private certificate will
-be required. Please replace the .p12 filename below with your own certifcate.
-After signing the ZXP, it will be zipped along with plugin into the root combined folder.   
-Example below, substitute your private certificate:
+The example below signs the staged extension and packages it alongside the
+plugin archive. Point `ZXP_CERT_PATH` to your certificate outside the
+repository before running it in Git Bash.
 
-``` Git Bash
-#!/usr/bin/env bash  
+```bash
+#!/usr/bin/env bash
 set -euo pipefail
 
+: "${ZXP_CERT_PATH:?Set ZXP_CERT_PATH to your signing certificate path}"
 trap 'unset ZXP_SIGNING_PASSWORD' EXIT
 
-read -r -s -p 'Certificate password: ' ZXP_SIGNING_PASSWORD  
+read -r -s -p 'Certificate password: ' ZXP_SIGNING_PASSWORD
 printf "\n"
 
 ./source/zxp/ZXPSignCmd.exe -sign \
   './source/dist/cep/com.blurrypixel.animate-mcp' \
   './source/dist/animate-mcp.zxp' \
-  './source/publisher.p12' \
+  "$ZXP_CERT_PATH" \
   "$ZXP_SIGNING_PASSWORD"
 
 unset ZXP_SIGNING_PASSWORD
 
-versionsContent=`cat ./source/version_numbers.txt`
-versionStr=$(echo $versionsContent | sed -E 's|.*(v[0-9]+_[0-9]+_[0-9]+).*|\1|')
+```
 
-newFilename="animate-mcp_$versionStr"
-pluginFilename="adobe-animate-desktop_$versionStr"
-ZXPPluginFilename="animate-mcp_codex_plugin_$versionStr"
+After signing, run this in Windows PowerShell from the repository root to
+create the combined ZIP. It includes only the two ZIPs for the current version.
 
-outputDir=$(echo $(pwd) | sed -e 's/^\///' -e 's/\//\\\\/g' -e 's/^./\0:/')  
+```powershell
+$ErrorActionPreference = 'Stop'
+$version = [regex]::Match(
+    (Get-Content -Raw -LiteralPath 'source/version_numbers.txt'),
+    'v\d+_\d+_\d+'
+).Value
+if (!$version) { throw 'Archive version not found in source/version_numbers.txt.' }
 
-zipfile="$outputDir\\\\zipped\\\\$newFilename"
-pluginZipfile="$outputDir\\\\zipped\\\\$pluginFilename"
-ZXPPluginZipfile="$outputDir\\\\combined\\\\$ZXPPluginFilename"
+New-Item -ItemType Directory -Force -Path 'zipped', 'combined' | Out-Null
+$zxpZip = "zipped/animate-mcp_${version}.zip"
+$pluginZip = "zipped/adobe-animate-desktop_${version}.zip"
+$bundle = "combined/animate-mcp_codex_plugin_${version}.zip"
 
-ZXPPluginZipfileStr="$outputDir\\combined\\$ZXPPluginFilename"
-
-commandArgs="\"Compress-Archive -Force \"$outputDir\\\\source\\\\dist\\\\animate-mcp.zxp\" \"$zipfile\"\""  
-pluginCommandArgs="\"Compress-Archive -Force \"$outputDir\\\\plugins\\\\adobe-animate-desktop\\\\*\" \"$pluginZipfile\"\""  
-ZXPPluginCommandArgs="\"Compress-Archive -Force \"$outputDir\\\\zipped\\\\*\" \"$ZXPPluginZipfile\"\""  
-
-psCommand="powershell.exe -Command "  
-command1="$psCommand$commandArgs"
-command2="$psCommand$pluginCommandArgs"
-command3="$psCommand$ZXPPluginCommandArgs"
-fullCommand="${command1}"$'\n'"${command2}"$'\n'"${command3}"
-
-mkdir -p zipped
-mkdir -p combined  
-
-eval "$fullCommand"
-echo -e "\nIf successful file created at: $ZXPPluginZipfileStr"
+Compress-Archive -Force -LiteralPath 'source/dist/animate-mcp.zxp' -DestinationPath $zxpZip
+Compress-Archive -Force -Path 'plugins/adobe-animate-desktop/*' -DestinationPath $pluginZip
+Compress-Archive -Force -LiteralPath @($zxpZip, $pluginZip) -DestinationPath $bundle
+Write-Host "Created $bundle"
 ```
 
 ZXPSignCmd receives its password as an argument; use a controlled build machine.
@@ -160,33 +129,21 @@ not used by this workflow; adapt your installer to the staged ZXP above.
 
 ### Diagnosing a panel runtime launch failure
 
-The panel reports the launch error code and message, executable path, working 
+The panel reports the launch error code and message, executable path, working
 directory, and CEP extension path. If the runtime starts and then stops, it shows
 its exit code and up to the last 8 KiB of runtime error output. Copy or screenshot
 this message when reporting a launch problem. The panel does not log the process
-environment or credentials. Rebuild the staging folder and sign/install the ZXP 
+environment or credentials. Rebuild the staging folder and sign/install the ZXP
 to include updated panel diagnostics; updating only the ChatGPT plugin does not
 update the CEP panel.
 
 
-# FURTHER DOCUMENTATION
+## Advanced: standalone CLI on Windows x64
 
-# CEP-integrated runtime (0.5.0)
-
-The CEP panel can now save per-user tunnel credentials, start/stop the local bridge
-and tunnel-managed MCP server, and show connection readiness. Build the staged
-extension before signing your ZXP; the source panel alone omits its executables.
-
-Windows CI produces an unsigned CEP bundle.
-No Node/npm installation is needed on end-user machines.
-
-The older standalone CLI instructions below remain applicable to manual use.
-
-# Animate MCP standalone CLI 0.5.0 — Windows x64
-
-The release executable includes Node.js 24.22.3 and all MCP runtime dependencies.
-End users do not need Node, npm, JavaScript source, or node_modules.
-Install the CEP panel separately using your panel installer. Animate 2024 is required.
+End users installing the ZXP and plugin archive don't need Node or npm.
+The standalone executable includes Node.js 24.22.3 and the MCP runtime.
+The instructions below are for running the bridge manually instead of
+starting it from the CEP panel.
 
 ## Run
 
@@ -194,8 +151,8 @@ From PowerShell in the folder containing animate-mcp.exe:
 
     .\animate-mcp.exe bridge
 
-Leave this console running; use Ctrl+C to stop. Open the Animate MCP Bridge CEP
-panel in Animate and click Connect. In another console:
+Leave this console running; use Ctrl+C to stop. Don't also start a second
+bridge from the CEP panel. To check bridge status, run this in another console:
 
     .\animate-mcp.exe status
 
@@ -218,13 +175,6 @@ To expose general JSFL explicitly:
 The MCP command uses stdin/stdout for protocol messages. It does not start the
 bridge automatically. ANIMATE_MCP_ALLOW_RAW=1 remains supported. JSFL can modify
 projects and access files through Animate; it is disabled by default.
-
-For your existing browser tunnel, change its MCP launch command from
-`node C:/Tools/animate-mcp/src/server.js` to
-`C:/Tools/animate-mcp/animate-mcp.exe mcp --allow-jsfl` (omit the flag if unwanted).
-Use the tunnel client's profile editing/setup commands for your installed version.
-The tunnel client, tunnel account and credentials remain separate; this executable
-does not include them. Refresh the plugin tool list after enabling/disabling JSFL.
 
 ## Distribution / installer integration
 
