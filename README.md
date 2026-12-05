@@ -31,6 +31,8 @@ Extract the outer archive, `animate-mcp_codex_plugin_v0_5_0.zip`. It contains tw
 
 ## Build
 
+You do no need to build to simply use the MCP server and plugin.
+However, the workflow for building the server from source are delineated below.
 To rebuild from source, use Windows x64 with Node **24.22.3**, Windows
 PowerShell 5.1, and .NET Framework 4.x (including the x64 C# compiler).
 Run the following from the repository root in Git Bash:
