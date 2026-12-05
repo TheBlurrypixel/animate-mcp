@@ -7,6 +7,9 @@ API-key flow, or tunnel executable.
 This version does not yet support ChatGPT Chat or ChatGPT Work. Please use the Codex tab
 from the ChatGPT Desktop App.
 
+This software is a third party utility and is not endorsd or produced by Adobe or OpenAI.
+Please review the [disclaimer](#Disclaimer) below.
+
 ## Install on Windows x64
 
 You should find the released archive in the "combined" folder 
@@ -138,6 +141,14 @@ environment or credentials. Rebuild the staging folder and sign/install the ZXP
 to include updated panel diagnostics; updating only the ChatGPT plugin does not
 update the CEP panel.
 
+## Disclaimer
+
+This software is a third party utility and is not endorsd or produced by Adobe or OpenAI.
+This software is provided "as is," without warranty of any kind, express or implied, including
+but not limited to the warranties of merchantability, fitness for a particular purpose, and
+noninfringement. In no event shall the authors or copyright holders be liable for any claim,
+damages, or other liability—whether in an action of contract, tort, or otherwise—arising from,
+out of, or in connection with the software or the use or other dealings in the software.
 
 ## Advanced: standalone CLI on Windows x64
 
