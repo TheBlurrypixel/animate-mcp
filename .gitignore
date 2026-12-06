@@ -4,6 +4,8 @@ source/dist/
 build/
 md/
 temp/
+zipped/
+combined/
 *.p12
 *.pfx
 *.dpapi
