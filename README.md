@@ -4,7 +4,7 @@
 
 Windows x64 Desktop integration for Adobe Animate. Use the local Animate MCP bridge
 from ChatGPT Desktop with @Adobe Animate. This release has no Browser or tunnel support,
-API-key flow, or tunnel executable.
+API-key flow, or tunnel executable. Supporting Adobe Animate 2024 or above.
 
 This version does not yet support ChatGPT Chat or ChatGPT Work. Please use the Codex tab
 from the ChatGPT Desktop App.

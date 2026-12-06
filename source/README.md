@@ -2,6 +2,7 @@
 
 ## Install on Windows x64
 
+Supporting Adobe Animate 2024 or above.
 Extract the outer archive, `animate-mcp_codex_plugin_v0_5_0.zip`. It contains two ZIP files:
 
 | File | What to do with it |
