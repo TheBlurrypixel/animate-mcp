@@ -117,11 +117,12 @@ if (!$version) { throw 'Archive version not found in source/version_numbers.txt.
 New-Item -ItemType Directory -Force -Path 'zipped', 'combined' | Out-Null
 $zxpZip = "zipped/animate-mcp_${version}.zip"
 $pluginZip = "zipped/adobe-animate-desktop_${version}.zip"
+$readme = "source/README.md"
 $bundle = "combined/animate-mcp_codex_plugin_${version}.zip"
 
 Compress-Archive -Force -LiteralPath 'source/dist/animate-mcp.zxp' -DestinationPath $zxpZip
 Compress-Archive -Force -Path 'plugins/adobe-animate-desktop/*' -DestinationPath $pluginZip
-Compress-Archive -Force -LiteralPath @($zxpZip, $pluginZip) -DestinationPath $bundle
+Compress-Archive -Force -LiteralPath @($zxpZip, $pluginZip, $readme) -DestinationPath $bundle
 Write-Host "Created $bundle"
 ```
 
