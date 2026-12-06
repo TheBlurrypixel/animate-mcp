@@ -1,2 +1,2 @@
 * export-ignore
-source/SOURCE_README.md -export-ignore
+SOURCE_README.md -export-ignore
