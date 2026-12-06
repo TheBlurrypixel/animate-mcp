@@ -146,7 +146,7 @@ update the CEP panel.
 
 ## Disclaimer
 
-This software is a third party utility and is not endorsd or produced by Adobe or OpenAI.
+This software is a third party utility and is not endorsed or produced by Adobe or OpenAI.
 This software is provided "as is," without warranty of any kind, express or implied, including
 but not limited to the warranties of merchantability, fitness for a particular purpose, and
 noninfringement. In no event shall the authors or copyright holders be liable for any claim,
